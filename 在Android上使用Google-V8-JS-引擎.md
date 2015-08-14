@@ -32,8 +32,14 @@ int main(int argc, char* argv[]) {
   delete platform;
   return result;
 }
-
 ```
+
+但是我需要在onSurfaceCreated做初始化的工作，在onDrawFrame里去执行JS。一个看似简单的改东却遇到了麻烦：Isolate::GetCurrent()返回值为空。第一次接触V8,对里面的概念理解不深，以为Isolate::Scope和HandleScope一样，在作用范围结束时释放Isolate，我希望onSurfaceCreated调用完成后Isolate对象还活着，在onDrawFrame还可以使用，所以去掉v8::Isolate::Scope isolate_scope(isolate)这行代码，但是结果Isolate::GetCurrent()返回值还是为空。
+
+网上没有找到类似的应用场景，于是去看V8的代码。发现在isolate_scope的构造函数里调用Isolate::Enter把参数指定的isolate设置成当前的isolate（放在线程局部存储里的），在isolate_scope的析构函数调用Isolate::Exit恢复前一个isolate。只有在这个范围内Isolate::GetCurrent()才有效。
+
+知道原理后,修改很简单了：直接调用Isolate::Enter。
+
 
 
 
