@@ -40,5 +40,6 @@ int main(int argc, char* argv[]) {
 
 知道原理后,修改很简单了：直接调用Isolate::Enter。
 
+[cantk-runtime v8版本](https://github.com/drawapp8/cantk-runtime-v8)目前还不完善，不过欢迎大家加星:)
 
 
