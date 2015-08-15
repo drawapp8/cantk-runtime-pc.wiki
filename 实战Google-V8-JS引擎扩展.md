@@ -1,1 +1,0 @@
-通过C++扩展Google V8 JS引擎的文章很多，Google V8 JS带的例子也容易明白。但是大部分文章都是Hello World型的，真正使用时发现处处是坑。
