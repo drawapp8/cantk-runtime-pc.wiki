@@ -1,4 +1,4 @@
-用C++扩展Google V8很简单，但是类比较多时还是很烦的。前段时间开发cantk-runtime-v8时，我写了一个代码产生器，让扩展Google V8变得非常方便，甚至无需要了解V8本身。
+用C++扩展Google V8很简单，但是类比较多时还是很烦的。前段时间开发cantk-runtime-v8时，我写了一个代码产生器v8-native-binding-generator，让扩展Google V8变得非常方便，甚至无需要了解V8本身。具体用法如下：
 
 先写一个JSON的类描述文件，下面这段JSON是我用来模拟XMLHttpRequest的：
 
@@ -435,4 +435,15 @@ void HttpClientInitBinding(Handle<Object> target) {
 }
 ```
 
+目前支持的数据类型有：
+* 1.string 字符串
+* 2.int32_t 整数
+* 3.int64_t 整数
+* 4.double 浮点数
+* 5.bool 布尔变量
+* 6.function 回调函数（目前只能用于参数）
+* 7.其它对象指针(如Image*)，要求对象的类也是用本工具产生出来的。
 
+更多例子请参考：https://github.com/drawapp8/cantk-runtime-v8
+
+1.[v8-native-binding-generator源码](https://github.com/drawapp8/v8-native-binding-generator)
